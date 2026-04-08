@@ -1,0 +1,8 @@
+{
+    "cmake.options.statusBarVisibility": "compact",
+    "cmake.enableAutomaticKitScan": true,
+    "git.autofetch": true,
+    "chat.disableAIFeatures": true,
+    "github.copilot.enable": {"*": false},
+    "github.copilot.inlineSuggest.enable": false,
+}

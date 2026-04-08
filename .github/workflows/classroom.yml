@@ -1,0 +1,481 @@
+name: Autograding Tests
+'on':
+- push
+- repository_dispatch
+permissions:
+  checks: write
+  actions: read
+  contents: read
+jobs:
+  run-autograding-tests:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-classroom[bot]'
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+    - name: Install_Cmake_Libcriterion
+      run: sudo apt update && sudo apt install cmake libcriterion-dev clang-tidy clang-format
+    - name: program_00
+      id: program_00
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_00
+        command: "./buildscripts/build.sh -c -t program_00"
+        timeout: 10
+        max-score: 1
+    - name: program_01
+      id: program_01
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_01
+        command: "./buildscripts/build.sh -c -t program_01"
+        timeout: 10
+        max-score: 1
+    - name: program_02
+      id: program_02
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_02
+        command: "./buildscripts/build.sh -c -t program_02"
+        timeout: 10
+        max-score: 1
+    - name: program_03
+      id: program_03
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_03
+        command: "./buildscripts/build.sh -c -t program_03"
+        timeout: 10
+        max-score: 1
+    - name: program_04
+      id: program_04
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_04
+        command: "./buildscripts/build.sh -c -t program_04"
+        timeout: 10
+        max-score: 1
+    - name: program_05
+      id: program_05
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_05
+        command: "./buildscripts/build.sh -c -t program_05"
+        timeout: 10
+        max-score: 1
+    - name: program_06
+      id: program_06
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_06
+        command: "./buildscripts/build.sh -c -t program_06"
+        timeout: 10
+        max-score: 1
+    - name: program_07
+      id: program_07
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_07
+        command: "./buildscripts/build.sh -c -t program_07"
+        timeout: 10
+        max-score: 1
+    - name: program_08
+      id: program_08
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_08
+        command: "./buildscripts/build.sh -c -t program_08"
+        timeout: 10
+        max-score: 1
+    - name: program_09
+      id: program_09
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_09
+        command: "./buildscripts/build.sh -c -t program_09"
+        timeout: 10
+        max-score: 1
+    - name: program_10
+      id: program_10
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_10
+        command: "./buildscripts/build.sh -c -t program_10"
+        timeout: 10
+        max-score: 1
+    - name: program_11
+      id: program_11
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_11
+        command: "./buildscripts/build.sh -c -t program_11"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_00
+      id: troubleshooting_00
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_00
+        command: "./buildscripts/build.sh -c -t troubleshooting_00"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_01
+      id: troubleshooting_01
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_01
+        command: "./buildscripts/build.sh -c -t troubleshooting_01"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_02
+      id: troubleshooting_02
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_02
+        command: "./buildscripts/build.sh -c -t troubleshooting_02"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_03
+      id: troubleshooting_03
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_03
+        command: "./buildscripts/build.sh -c -t troubleshooting_03"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_04
+      id: troubleshooting_04
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_04
+        command: "./buildscripts/build.sh -c -t troubleshooting_04"
+        timeout: 10
+        max-score: 1
+    - name: program_00_tidy
+      id: program_00_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_00_tidy
+        command: "clang-tidy  ./src/programs/program_00/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_00_format
+      id: program_00_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_00_format
+        command: "clang-format  ./src/programs/program_00/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_01_tidy
+      id: program_01_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_01_tidy
+        command: "clang-tidy  ./src/programs/program_01/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_01_format
+      id: program_01_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_01_format
+        command: "clang-format  ./src/programs/program_01/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_02_tidy
+      id: program_02_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_02_tidy
+        command: "clang-tidy  ./src/programs/program_02/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_02_format
+      id: program_02_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_02_format
+        command: "clang-format  ./src/programs/program_02/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_03_tidy
+      id: program_03_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_03_tidy
+        command: "clang-tidy  ./src/programs/program_03/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_03_format
+      id: program_03_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_03_format
+        command: "clang-format  ./src/programs/program_03/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_04_tidy
+      id: program_04_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_04_tidy
+        command: "clang-tidy  ./src/programs/program_04/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_04_format
+      id: program_04_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_04_format
+        command: "clang-format  ./src/programs/program_04/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_05_tidy
+      id: program_05_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_05_tidy
+        command: "clang-tidy  ./src/programs/program_05/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_05_format
+      id: program_05_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_05_format
+        command: "clang-format  ./src/programs/program_05/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_06_tidy
+      id: program_06_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_06_tidy
+        command: "clang-tidy  ./src/programs/program_06/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_06_format
+      id: program_06_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_06_format
+        command: "clang-format  ./src/programs/program_06/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_07_tidy
+      id: program_07_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_07_tidy
+        command: "clang-tidy  ./src/programs/program_07/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_07_format
+      id: program_07_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_07_format
+        command: "clang-format  ./src/programs/program_07/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_08_tidy
+      id: program_08_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_08_tidy
+        command: "clang-tidy  ./src/programs/program_08/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_08_format
+      id: program_08_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_08_format
+        command: "clang-format  ./src/programs/program_08/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_09_tidy
+      id: program_09_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_09_tidy
+        command: "clang-tidy  ./src/programs/program_09/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_09_format
+      id: program_09_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_09_format
+        command: "clang-format  ./src/programs/program_09/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_10_tidy
+      id: program_10_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_10_tidy
+        command: "clang-tidy  ./src/programs/program_10/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_10_format
+      id: program_10_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_10_format
+        command: "clang-format  ./src/programs/program_10/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: program_11_tidy
+      id: program_11_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_11_tidy
+        command: "clang-tidy  ./src/programs/program_11/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: program_11_format
+      id: program_11_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: program_11_format
+        command: "clang-format  ./src/programs/program_11/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_00_tidy
+      id: troubleshooting_00_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_00_tidy
+        command: "clang-tidy  ./src/programs/troubleshooting_00/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_00_format
+      id: troubleshooting_00_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_00_format
+        command: "clang-format  ./src/programs/troubleshooting_00/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_01_tidy
+      id: troubleshooting_01_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_01_tidy
+        command: "clang-tidy  ./src/programs/troubleshooting_01/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_01_format
+      id: troubleshooting_01_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_01_format
+        command: "clang-format  ./src/programs/troubleshooting_01/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_02_tidy
+      id: troubleshooting_02_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_02_tidy
+        command: "clang-tidy  ./src/programs/troubleshooting_02/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_02_format
+      id: troubleshooting_02_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_02_format
+        command: "clang-format  ./src/programs/troubleshooting_02/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_03_tidy
+      id: troubleshooting_03_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_03_tidy
+        command: "clang-tidy  ./src/programs/troubleshooting_03/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_03_format
+      id: troubleshooting_03_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_03_format
+        command: "clang-format  ./src/programs/troubleshooting_03/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_04_tidy
+      id: troubleshooting_04_tidy
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_04_tidy
+        command: "clang-tidy  ./src/programs/troubleshooting_04/*.c*"
+        timeout: 10
+        max-score: 1
+    - name: troubleshooting_04_format
+      id: troubleshooting_04_format
+      uses: classroom-resources/autograding-command-grader@v1
+      with:
+        test-name: troubleshooting_04_format
+        command: "clang-format  ./src/programs/troubleshooting_04/* --dry-run --Werror"
+        timeout: 10
+        max-score: 1
+    - name: Autograding Reporter
+      uses: classroom-resources/autograding-grading-reporter@v1
+      env:
+        PROGRAM_00_RESULTS: "${{steps.program_00.outputs.result}}"
+        PROGRAM_01_RESULTS: "${{steps.program_01.outputs.result}}"
+        PROGRAM_02_RESULTS: "${{steps.program_02.outputs.result}}"
+        PROGRAM_03_RESULTS: "${{steps.program_03.outputs.result}}"
+        PROGRAM_04_RESULTS: "${{steps.program_04.outputs.result}}"
+        PROGRAM_05_RESULTS: "${{steps.program_05.outputs.result}}"
+        PROGRAM_06_RESULTS: "${{steps.program_06.outputs.result}}"
+        PROGRAM_07_RESULTS: "${{steps.program_07.outputs.result}}"
+        PROGRAM_08_RESULTS: "${{steps.program_08.outputs.result}}"
+        PROGRAM_09_RESULTS: "${{steps.program_09.outputs.result}}"
+        PROGRAM_10_RESULTS: "${{steps.program_10.outputs.result}}"
+        PROGRAM_11_RESULTS: "${{steps.program_11.outputs.result}}"
+        TROUBLESHOOTING_00_RESULTS: "${{steps.troubleshooting_00.outputs.result}}"
+        TROUBLESHOOTING_01_RESULTS: "${{steps.troubleshooting_01.outputs.result}}"
+        TROUBLESHOOTING_02_RESULTS: "${{steps.troubleshooting_02.outputs.result}}"
+        TROUBLESHOOTING_03_RESULTS: "${{steps.troubleshooting_03.outputs.result}}"
+        TROUBLESHOOTING_04_RESULTS: "${{steps.troubleshooting_04.outputs.result}}"
+        PROGRAM_00_TIDY_RESULTS: "${{steps.program_00_tidy.outputs.result}}"
+        PROGRAM_00_FORMAT_RESULTS: "${{steps.program_00_format.outputs.result}}"
+        PROGRAM_01_TIDY_RESULTS: "${{steps.program_01_tidy.outputs.result}}"
+        PROGRAM_01_FORMAT_RESULTS: "${{steps.program_01_format.outputs.result}}"
+        PROGRAM_02_TIDY_RESULTS: "${{steps.program_02_tidy.outputs.result}}"
+        PROGRAM_02_FORMAT_RESULTS: "${{steps.program_02_format.outputs.result}}"
+        PROGRAM_03_TIDY_RESULTS: "${{steps.program_03_tidy.outputs.result}}"
+        PROGRAM_03_FORMAT_RESULTS: "${{steps.program_03_format.outputs.result}}"
+        PROGRAM_04_TIDY_RESULTS: "${{steps.program_04_tidy.outputs.result}}"
+        PROGRAM_04_FORMAT_RESULTS: "${{steps.program_04_format.outputs.result}}"
+        PROGRAM_05_TIDY_RESULTS: "${{steps.program_05_tidy.outputs.result}}"
+        PROGRAM_05_FORMAT_RESULTS: "${{steps.program_05_format.outputs.result}}"
+        PROGRAM_06_TIDY_RESULTS: "${{steps.program_06_tidy.outputs.result}}"
+        PROGRAM_06_FORMAT_RESULTS: "${{steps.program_06_format.outputs.result}}"
+        PROGRAM_07_TIDY_RESULTS: "${{steps.program_07_tidy.outputs.result}}"
+        PROGRAM_07_FORMAT_RESULTS: "${{steps.program_07_format.outputs.result}}"
+        PROGRAM_08_TIDY_RESULTS: "${{steps.program_08_tidy.outputs.result}}"
+        PROGRAM_08_FORMAT_RESULTS: "${{steps.program_08_format.outputs.result}}"
+        PROGRAM_09_TIDY_RESULTS: "${{steps.program_09_tidy.outputs.result}}"
+        PROGRAM_09_FORMAT_RESULTS: "${{steps.program_09_format.outputs.result}}"
+        PROGRAM_10_TIDY_RESULTS: "${{steps.program_10_tidy.outputs.result}}"
+        PROGRAM_10_FORMAT_RESULTS: "${{steps.program_10_format.outputs.result}}"
+        PROGRAM_11_TIDY_RESULTS: "${{steps.program_11_tidy.outputs.result}}"
+        PROGRAM_11_FORMAT_RESULTS: "${{steps.program_11_format.outputs.result}}"
+        TROUBLESHOOTING_00_TIDY_RESULTS: "${{steps.troubleshooting_00_tidy.outputs.result}}"
+        TROUBLESHOOTING_00_FORMAT_RESULTS: "${{steps.troubleshooting_00_format.outputs.result}}"
+        TROUBLESHOOTING_01_TIDY_RESULTS: "${{steps.troubleshooting_01_tidy.outputs.result}}"
+        TROUBLESHOOTING_01_FORMAT_RESULTS: "${{steps.troubleshooting_01_format.outputs.result}}"
+        TROUBLESHOOTING_02_TIDY_RESULTS: "${{steps.troubleshooting_02_tidy.outputs.result}}"
+        TROUBLESHOOTING_02_FORMAT_RESULTS: "${{steps.troubleshooting_02_format.outputs.result}}"
+        TROUBLESHOOTING_03_TIDY_RESULTS: "${{steps.troubleshooting_03_tidy.outputs.result}}"
+        TROUBLESHOOTING_03_FORMAT_RESULTS: "${{steps.troubleshooting_03_format.outputs.result}}"
+        TROUBLESHOOTING_04_TIDY_RESULTS: "${{steps.troubleshooting_04_tidy.outputs.result}}"
+        TROUBLESHOOTING_04_FORMAT_RESULTS: "${{steps.troubleshooting_04_format.outputs.result}}"
+      with:
+        runners: program_00, program_01, program_02, program_03, program_04, program_05, program_06, program_07, program_08, program_09, program_10, program_11, troubleshooting_00, troubleshooting_01, troubleshooting_02, troubleshooting_03, troubleshooting_04, program_00_tidy, program_00_format, program_01_tidy, program_01_format, program_02_tidy, program_02_format, program_03_tidy, program_03_format, program_04_tidy, program_04_format, program_05_tidy, program_05_format, program_06_tidy, program_06_format, program_07_tidy, program_07_format, program_08_tidy, program_08_format, program_09_tidy, program_09_format, program_10_tidy, program_10_format, program_11_tidy, program_11_format, troubleshooting_00_tidy, troubleshooting_00_format, troubleshooting_01_tidy, troubleshooting_01_format, troubleshooting_02_tidy, troubleshooting_02_format, troubleshooting_03_tidy, troubleshooting_03_format, troubleshooting_04_tidy, troubleshooting_04_format
